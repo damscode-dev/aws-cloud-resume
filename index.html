@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Damscode: My Cloud Engineering Resume</title>
+
+    <style>
+
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
+
+        .counter-box { margin-top: 20px; font-weight: bold; color: #2c3e50; }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>My Professional Resume</h1>
+
+    <p>Welcome to my AWS-hosted project!</p>
+
+
+
+    <div class="counter-box">
+
+        Total Visitors: <span id="counter">Loading...</span>
+
+    </div>
+
+
+
+    <script>
+
+        // Replace the URL below with your actual api_url from Terraform
+
+        const api_url = "https://wcre3ycfp0.execute-api.us-east-1.amazonaws.com/";
+
+
+
+        async function getCounter() {
+
+            try {
+
+                let response = await fetch(api_url);
+
+                let data = await response.json();
+
+                document.getElementById('counter').innerText = data.total_visitors;
+
+            } catch (err) {
+
+                console.error("Error fetching counter:", err);
+
+                document.getElementById('counter').innerText = "Error";
+
+            }
+
+        }
+
+        getCounter();
+
+    </script>
+
+</body>
+
+</html>
