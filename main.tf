@@ -14,6 +14,9 @@ resource "aws_dynamodb_table" "resume_counter" {
   attribute {
     name = "ID"
     type = "S"
+  tags = {
+    Project   = "cloud-resume-challenge"
+    Deployed  = "github-actions"
   }
 }
 # 1. Create a Zip file of your code (Terraform does this automatically)
