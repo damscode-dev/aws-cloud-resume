@@ -21,11 +21,6 @@ resource "aws_dynamodb_table" "resume_counter" {
   }
 }
 # 1. Create a Zip file of your code (Terraform does this automatically)
-data "archive_file" "lambda_zip" {
-  type        = "zip"
-  source_file = "lambda_function.py"
-  output_path = "lambda_function.zip"
-}
 
 # 2. Create the IAM Role for the Lambda
 resource "aws_iam_role" "iam_for_lambda" {
