@@ -58,7 +58,7 @@ resource "aws_iam_role_policy" "dynamodb_lambda_policy" {
 
 # 4. Create the Lambda Function
 resource "aws_lambda_function" "visitor_counter_lambda" {
-  filename      = "lambda_function.zip"
+  filename      = data.archive_file.lambda_zip.output_path
   function_name = "visitor_counter"
   role          = aws_iam_role.iam_for_lambda.arn
   handler       = "lambda_function.lambda_handler"
@@ -136,4 +136,10 @@ resource "aws_s3_bucket_public_access_block" "resume_public" {
 
   restrict_public_buckets = false
 
+}
+
+data "archive_file" "lambda_zip" {
+  type        = "zip"
+  source_file = "${path.module}/lambda_function.py"
+  output_path = "${path.module}/lambda_function_payload.zip"
 }
