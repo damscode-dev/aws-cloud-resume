@@ -14,6 +14,7 @@ resource "aws_dynamodb_table" "resume_counter" {
   attribute {
     name = "ID"
     type = "S"
+  }
   tags = {
     Project   = "cloud-resume-challenge"
     Deployed  = "github-actions"
