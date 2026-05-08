@@ -1,3 +1,11 @@
+terraform {
+  backend "s3" {
+    bucket         = "damscode-terraform-state-2026"  # The one you just created
+    key            = "terraform.tfstate"
+    region         = "us-east-1"
+    dynamodb_table = "terraform-state-locking"
+  }
+}
 resource "aws_dynamodb_table" "resume_counter" {
   name         = "cloud-resume-stats"
   billing_mode = "PAY_PER_REQUEST"

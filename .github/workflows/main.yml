@@ -1,0 +1,41 @@
+name: "Terraform Infrastructure"
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  terraform:
+    name: "Terraform Deploy"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.6.0" # Or your preferred version
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AKIASVJVLK7LMSGZIT7O }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.z0pTGzafNIL0X4Oxo+LYIGvdII/Ay1iF7o/aXFXW }}
+        run: terraform init
+
+      - name: Terraform Plan
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AKIASVJVLK7LMSGZIT7O }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.z0pTGzafNIL0X4Oxo+LYIGvdII/Ay1iF7o/aXFXW }}
+        run: terraform plan
+
+      - name: Terraform Apply
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AKIASVJVLK7LMSGZIT7O }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.z0pTGzafNIL0X4Oxo+LYIGvdII/Ay1iF7o/aXFXW }}
+        run: terraform apply -auto-approve
