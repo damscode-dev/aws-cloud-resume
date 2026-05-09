@@ -138,3 +138,11 @@ data "archive_file" "lambda_zip" {
   source_file = "${path.module}/lambda_function.py"
   output_path = "${path.module}/lambda_function_payload.zip"
 }
+
+resource "aws_s3_object" "index_html" {
+  bucket       = "damscode-cloud-resume-2026"
+  key          = "index.html"
+  source       = "${path.module}/index.html"
+  content_type = "text/html"
+  etag         = filemd5("${path.module}/index.html")
+}
