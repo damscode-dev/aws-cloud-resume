@@ -16,11 +16,15 @@ def lambda_handler(event, context):
     
     new_count = response['Attributes']['count']
     
+    
     return {
         'statusCode': 200,
         'headers': {
-            "Access-Control-Allow-Origin": "*",
-            "Access-Control-Allow-Methods": "GET"
+            'Access-Control-Allow-Origin': '*', # This is the "Key" to fixing CORS
+            'Access-Control-Allow-Methods': 'GET,OPTIONS',
+            'Content-Type': 'application/json'
         },
-        'body': json.dumps({'total_visitors': int(new_count)})
+        'body': json.dumps({
+            'total_visitors': int(new_count)
+        })
     }
