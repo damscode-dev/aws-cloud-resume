@@ -68,7 +68,7 @@ resource "aws_apigatewayv2_api" "lambda_api" {
   target        = aws_lambda_function.visitor_counter_lambda.arn
 
   cors_configuration {
-    allow_origins = ["http://damscode-cloud-resume-2026.s3-website.us-east-1.amazonaws.com"]
+    allow_origins = ["http://damscode-cloud-resume-2026.s3-website-us-east-1.amazonaws.com"]
     allow_methods = ["GET"]
     allow_headers = ["content-type"]
     max_age       = 300
