@@ -1,40 +1,59 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <title>Damscode: My Cloud Engineering Resume</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Resume | DevOps Engineer</title>
     <style>
-
-        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
-
-        .counter-box { margin-top: 20px; font-weight: bold; color: #2c3e50; }
-
+        :root {
+            --bg: #f8f9fa;
+            --text: #2d3436;
+            --accent: #0984e3;
+            --card-bg: #ffffff;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: auto; }
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 24px;
+            border: 1px solid #edf2f7;
+        }
+        .callout {
+            border-left: 4px solid var(--accent);
+            background: #eef2ff;
+            padding: 15px 20px;
+            font-size: 0.9rem;
+        }
+        h1 { font-weight: 700; letter-spacing: -1px; margin-bottom: 5px; }
+        .visitor-count { color: var(--accent); font-weight: 600; }
     </style>
-
 </head>
-
 <body>
+    <div class="container">
+        <header class="card">
+            <h1>Your Name</h1>
+            <p>Cloud & DevOps Engineer</p>
+            <div class="callout">
+                Visitor Count: <span id="counter" class="visitor-count">0</span>
+            </div>
+        </header>
 
-    <h1>My Professional Resume</h1>
-
-    <p>Welcome to my AWS-hosted project!</p>
-
-
-
-    <div class="counter-box">
-
-        Total Visitors: <span id="counter">Loading...</span>
-
+        <section class="card">
+            <h2>Experience</h2>
+            <p>Building scalable infrastructure on AWS...</p>
+        </section>
     </div>
-
-
-
-    <script>
+ <script>
 
         // Replace the URL below with your actual api_url from Terraform
 
@@ -64,8 +83,6 @@
 
         getCounter();
 
-    </script>
-
+    </script>    
 </body>
-
 </html>
