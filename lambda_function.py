@@ -21,6 +21,7 @@ def lambda_handler(event, context):
         'statusCode': 200,
         'headers': {
             'Access-Control-Allow-Origin': '*', # This is the "Key" to fixing CORS
+            'Access-Control-Allow-Headers': 'Content-Type',
             'Access-Control-Allow-Methods': 'GET,OPTIONS',
             'Content-Type': 'application/json'
         },
