@@ -141,7 +141,15 @@ data "archive_file" "lambda_zip" {
 resource "aws_s3_object" "index_html" {
   bucket       = "damscode-cloud-resume-2026"
   key          = "index.html"
-  source       = "${path.module}/index.html"
+resource "aws_apigatewayv2_api" "lambda_api" {
+  name          = "visitor_api"
+  protocol_type = "HTTP"
+
+  cors_configuration {
+    allow_origins = ["http://damscode-cloud-resume-2026.s3-website-us-east-1.amazonaws.com"]
+    allow_methods = ["GET"]
+    allow_headers = ["content-type"]
+    max_age       = 300  source       = "${path.module}/index.html"
   content_type = "text/html"
   etag         = filemd5("${path.module}/index.html")
 }
@@ -157,6 +165,13 @@ resource "aws_apigatewayv2_integration" "lambda_integration" {
   api_id           = aws_apigatewayv2_api.lambda_api.id
   integration_type = "AWS_PROXY"
   integration_uri  = aws_lambda_function.visitor_counter_lambda.arn
+}
+
+
+resource "aws_apigatewayv2_route" "lambda_route" {
+  api_id    = aws_apigatewayv2_api.lambda_api.id
+  route_key = "GET /"
+  target    = "integrations/${aws_apigatewayv2_integration.lambda_integration.id}"
 }
 
 
