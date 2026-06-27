@@ -227,11 +227,13 @@ resource "aws_cloudwatch_dashboard" "api_dashboard" {
         height = 6
         properties = {
           metrics = [
-            [ "AWS/ApiGateway", "Count", "ApiId", aws_apigatewayv2_api.lambda_api.id, "Stage", aws_apigatewayv2_stage.api_stage.name ]
+            [ "AWS/ApiGatewayV2", "Count", "ApiId", aws_apigatewayv2_api.lambda_api.id ]
           ]
           period = 60
           stat   = "Sum"
           title  = "API Traffic (Request Count)"
+          region = "us-east-1"
+          view   = "timeSeries"
         }
       },
       {
@@ -242,11 +244,13 @@ resource "aws_cloudwatch_dashboard" "api_dashboard" {
         height = 6
         properties = {
           metrics = [
-            [ "AWS/ApiGateway", "Latency", "ApiId", aws_apigatewayv2_api.lambda_api.id, "Stage", aws_apigatewayv2_stage.api_stage.name ]
+            [ "AWS/ApiGatewayV2", "Latency", "ApiId", aws_apigatewayv2_api.lambda_api.id ]
           ]
           period = 60
           stat   = "Average"
           title  = "API Latency (Average ms)"
+          region = "us-east-1"
+          view   = "timeSeries"
         }
       },
       {
@@ -257,12 +261,23 @@ resource "aws_cloudwatch_dashboard" "api_dashboard" {
         height = 6
         properties = {
           metrics = [
-            [ "AWS/ApiGateway", "5XXError", "ApiId", aws_apigatewayv2_api.lambda_api.id, "Stage", aws_apigatewayv2_stage.api_stage.name, { "label": "Server Errors (5XX)" } ],
-            [ "AWS/ApiGateway", "4XXError", "ApiId", aws_apigatewayv2_api.lambda_api.id, "Stage", aws_apigatewayv2_stage.api_stage.name, { "label": "Client Errors (4XX)" } ]
+            [ "AWS/ApiGatewayV2", "5XXError", "ApiId", aws_apigatewayv2_api.lambda_api.id, { "label": "Server Errors (5XX)" } ],
+            [ "AWS/ApiGatewayV2", "4XXError", "ApiId", aws_apigatewayv2_api.lambda_api.id, { "label": "Client Errors (4XX)" } ]
           ]
           period = 60
           stat   = "Sum"
           title  = "API Errors"
+          region = "us-east-1"
+          view   = "timeSeries"
+          annotations = {
+            horizontal = [
+              {
+                value = 2
+                label = "Alarm Threshold ( > 2 Errors )"
+                color = "#d13212"
+              }
+            ]
+          }
         }
       }
     ]
