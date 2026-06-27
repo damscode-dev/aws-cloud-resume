@@ -177,3 +177,35 @@ resource "aws_apigatewayv2_stage" "api_stage" {
     })
   }
 }
+
+
+resource "aws_sns_topic" "api_alerts" {
+  name = "api-gateway-errors-topic"
+}
+
+resource "aws_sns_topic_subscription" "email_sub" {
+  topic_arn = aws_sns_topic.api_alerts.arn
+  protocol  = "email"
+  endpoint  = "damscode@gmail.com"
+}
+
+
+
+resource "aws_cloudwatch_metric_alarm" "api_5xx_alarm" {
+  alarm_name          = "api-gateway-5xx-errors"
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  evaluation_periods  = "1"
+  metric_name         = "5XXError"
+  namespace           = "AWS/ApiGateway"
+  period              = "60" # Check every 60 seconds
+  statistic           = "Sum"
+  threshold           = "1"
+  alarm_description   = "Triggers when the API Gateway returns a 5XX server error"
+
+  dimensions = {
+    ApiId = aws_apigatewayv2_api.lambda_api.id
+    Stage = aws_apigatewayv2_stage.api_stage.name
+  }
+
+  alarm_actions = [aws_sns_topic.api_alerts.arn]
+}
