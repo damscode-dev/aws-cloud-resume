@@ -160,6 +160,7 @@ resource "aws_apigatewayv2_integration" "lambda_integration" {
 }
 
 
+# SNS Topic and CloudWatch Config for Alerts and Email Notifs
 
 resource "aws_apigatewayv2_stage" "api_stage" {
   api_id      = aws_apigatewayv2_api.lambda_api.id
@@ -208,4 +209,62 @@ resource "aws_cloudwatch_metric_alarm" "api_5xx_alarm" {
   }
 
   alarm_actions = [aws_sns_topic.api_alerts.arn]
+}
+
+
+# Visual Dashboard for Proper Monitoring
+
+resource "aws_cloudwatch_dashboard" "api_dashboard" {
+  dashboard_name = "API-Gateway-Performance"
+
+  dashboard_body = jsonencode({
+    widgets = [
+      {
+        type   = "metric"
+        x      = 0
+        y      = 0
+        width  = 12
+        height = 6
+        properties = {
+          metrics = [
+            [ "AWS/ApiGateway", "Count", "ApiId", aws_apigatewayv2_api.lambda_api.id, "Stage", aws_apigatewayv2_stage.api_stage.name ]
+          ]
+          period = 60
+          stat   = "Sum"
+          title  = "API Traffic (Request Count)"
+        }
+      },
+      {
+        type   = "metric"
+        x      = 12
+        y      = 0
+        width  = 12
+        height = 6
+        properties = {
+          metrics = [
+            [ "AWS/ApiGateway", "Latency", "ApiId", aws_apigatewayv2_api.lambda_api.id, "Stage", aws_apigatewayv2_stage.api_stage.name ]
+          ]
+          period = 60
+          stat   = "Average"
+          title  = "API Latency (Average ms)"
+        }
+      },
+      {
+        type   = "metric"
+        x      = 0
+        y      = 6
+        width  = 24
+        height = 6
+        properties = {
+          metrics = [
+            [ "AWS/ApiGateway", "5XXError", "ApiId", aws_apigatewayv2_api.lambda_api.id, "Stage", aws_apigatewayv2_stage.api_stage.name, { "label": "Server Errors (5XX)" } ],
+            [ "AWS/ApiGateway", "4XXError", "ApiId", aws_apigatewayv2_api.lambda_api.id, "Stage", aws_apigatewayv2_stage.api_stage.name, { "label": "Client Errors (4XX)" } ]
+          ]
+          period = 60
+          stat   = "Sum"
+          title  = "API Errors"
+        }
+      }
+    ]
+  })
 }
