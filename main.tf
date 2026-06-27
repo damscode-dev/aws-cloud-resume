@@ -147,17 +147,6 @@ resource "aws_s3_object" "index_html" {
 }
 
 
-resource "aws_apigatewayv2_api" "lambda_api" {
-  name          = "visitor_api"
-  protocol_type = "HTTP"
-
-  cors_configuration {
-    allow_origins = ["http://damscode-cloud-resume-2026.s3-website-us-east-1.amazonaws.com"]
-    allow_methods = ["GET"]
-    allow_headers = ["content-type"]
-    max_age       = 300
-  }
-}
 
 resource "aws_cloudwatch_log_group" "api_gw_logs" {
   name              = "/aws/api-gw/visitor_api"
